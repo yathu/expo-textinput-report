@@ -1,11 +1,25 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Button, Column, Host, TextInput } from "@expo/ui";
+import { useRef } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
-export default function App() {
+export default function UncontrolledTextInputExample() {
+  const inputRef = useRef(null);
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <Host matchContents={{ vertical: true, horizontal: true }}>
+        <Column spacing={8}>
+          <TextInput
+            ref={inputRef}
+            defaultValue="hello"
+            placeholder="Type here"
+            onChangeText={(value) => console.log(value)}
+            underlineColorAndroid="white"
+            style={{ backgroundColor: "white" }}
+          />
+          <Button label="Clear" onPress={() => inputRef.current?.clear()} />
+        </Column>
+      </Host>
     </View>
   );
 }
@@ -13,8 +27,8 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
